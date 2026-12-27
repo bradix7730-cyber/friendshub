@@ -173,7 +173,7 @@ const saveAiKey = async ({ user, body }) => {
   const provider = body.provider === 'anthropic' ? 'anthropic' : 'gemini';
   const key = typeof body.key === 'string' ? body.key.trim() : '';
   if (provider === 'gemini' && !looksLikeGeminiKey(key)) {
-    throw new HttpError(400, 'That does not look like a Gemini key. It starts with AIza.');
+    throw new HttpError(400, 'That does not look like a Gemini key. Copy the whole key with the Copy key button.');
   }
   if (provider === 'anthropic' && !/^sk-ant-[A-Za-z0-9_-]{20,}$/.test(key)) {
     throw new HttpError(400, 'That does not look like a Claude key. It starts with sk-ant-.');

@@ -25,8 +25,8 @@ export function decryptKey(stored) {
   return Buffer.concat([decipher.update(data), decipher.final()]).toString('utf8');
 }
 
-// Gemini keys start with "AIza" and are about 39 characters
-export const looksLikeGeminiKey = (key) => typeof key === 'string' && /^AIza[0-9A-Za-z_-]{30,60}$/.test(key.trim());
+// Google has used more than one key format (AIza... and AQ....). Google itself checks the key when it is saved.
+export const looksLikeGeminiKey = (key) => typeof key === 'string' && /^[A-Za-z0-9_.-]{20,200}$/.test(key.trim());
 
 // Fails early with a clear message if APP_SECRET is missing
 export const assertSecretReady = () => secretKey();

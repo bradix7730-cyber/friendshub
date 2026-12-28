@@ -95,7 +95,9 @@ async function callGemini({ system, prompt, maxTokens, image, apiKey }) {
   if (!res.ok) {
     console.error(`Gemini API error ${res.status}:`, data?.error?.message ?? 'no details');
     if (res.status === 429) throw new HttpError(429, 'The free AI limit was reached for now. Please try again in a minute.');
-    throw new HttpError(502, 'The AI service returned an error. Please try again later.');
+    // Show Google's own reason so the problem can be fixed (the key itself is never included)
+    const reason = String(data?.error?.message ?? 'no details').slice(0, 300);
+    throw new HttpError(502, `Google (Gemini) said: ${res.status} ${reason}`);
   }
   const parts = data?.candidates?.[0]?.content?.parts ?? [];
   return parts.map((p) => p.text ?? '').join('\n').trim();
